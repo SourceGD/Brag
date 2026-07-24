@@ -1,0 +1,13 @@
+@if (auth.isLoggedIn()) {
+  <header class="topbar">
+    <a routerLink="/" class="logo">🌍 Brag</a>
+    <div class="user">
+      <a class="hello" [routerLink]="['/user', auth.currentUser()?.username]">Bonjour <strong>{{ auth.currentUser()?.username }}</strong></a>
+      <button class="logout" (click)="auth.logout()">Déconnexion</button>
+    </div>
+  </header>
+}
+
+<main class="app-shell">
+  <router-outlet></router-outlet>
+</main>

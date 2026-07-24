@@ -1,0 +1,49 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar .logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.topbar .user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar .hello {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.topbar .hello:hover strong {
+  color: var(--green);
+}
+
+.topbar .logout {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.topbar .logout:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
