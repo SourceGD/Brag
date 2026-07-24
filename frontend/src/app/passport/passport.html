@@ -1,0 +1,33 @@
+<header class="hero">
+  <h1>🌍 Brag</h1>
+  <p class="tagline">Ton passeport de voyages bas-carbone en Europe</p>
+
+  <div class="progress">
+    <span class="count">{{ unlockedCount() }}</span>
+    <span class="total">/ {{ countries().length }} pays explorés</span>
+  </div>
+</header>
+
+@if (loading()) {
+  <p class="status">Chargement du passeport…</p>
+} @else if (error()) {
+  <p class="status error">
+    Impossible de contacter le serveur 😕<br />
+    Vérifie que le back-end tourne sur http://localhost:8080
+  </p>
+} @else {
+  <section class="grid">
+    @for (c of countries(); track c.code) {
+      <a class="badge" [class.unlocked]="c.unlocked" [routerLink]="['/country', c.code]">
+        <span class="flag">{{ c.flag }}</span>
+        <span class="name">{{ c.name }}</span>
+
+        @if (c.unlocked) {
+          <span class="stamp">✓ {{ c.postCount }} souvenir{{ c.postCount > 1 ? 's' : '' }}</span>
+        } @else {
+          <span class="lock">🔒 à découvrir</span>
+        }
+      </a>
+    }
+  </section>
+}

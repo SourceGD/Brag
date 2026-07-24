@@ -1,0 +1,219 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.back:hover {
+  color: var(--text);
+}
+
+.country-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.country-head .flag {
+  font-size: 3.25rem;
+  line-height: 1;
+}
+.country-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+.country-head .sub {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.unlocked {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.composer {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+.composer h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+}
+.composer .row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.composer input,
+.composer select,
+.composer textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+}
+.composer input,
+.composer select { margin-bottom: 0.6rem; }
+.composer .row input,
+.composer .row select { margin-bottom: 0; }
+.composer textarea {
+  resize: vertical;
+  margin-bottom: 0.6rem;
+}
+
+.form-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin: 0 0 0.6rem;
+}
+
+.composer button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.composer button:hover { filter: brightness(1.05); }
+.composer button:disabled { opacity: 0.6; cursor: default; }
+
+.status { color: var(--muted); text-align: center; padding: 1.5rem; }
+
+.feed { display: flex; flex-direction: column; gap: 1rem; }
+
+.post {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+.post-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.post-head h3 { margin: 0; font-size: 1.1rem; }
+
+.transport {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.transport.green { color: var(--green); font-weight: 600; }
+.green-tag {
+  background: var(--green-soft);
+  color: var(--green);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.7rem;
+}
+
+.post .body { margin: 0.6rem 0 0.4rem; line-height: 1.55; }
+.post .meta { margin: 0; color: var(--muted); font-size: 0.8rem; }
+
+.author-link { color: var(--green); font-weight: 600; text-decoration: none; }
+.author-link:hover { text-decoration: underline; }
+
+.comments .author-link { margin-right: 0.35rem; }
+
+.green-stat { color: var(--green); font-weight: 600; }
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.feed-title {
+  font-size: 1.05rem;
+  margin: 0 0 0.75rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.like-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.like-btn:hover { transform: scale(1.05); border-color: var(--green); }
+.comment-count { color: var(--muted); font-size: 0.8rem; }
+
+.comments {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.comments li { font-size: 0.88rem; line-height: 1.4; }
+.comments strong { margin-right: 0.35rem; }
+
+.add-comment {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+.add-comment .c-author { flex: 0 0 30%; }
+.add-comment .c-text { flex: 1; }
+.add-comment input {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  background: var(--bg);
+  color: var(--text);
+}
+.add-comment button {
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.add-comment button:hover { background: var(--green-soft); }

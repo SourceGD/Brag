@@ -1,0 +1,104 @@
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2.75rem;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.progress {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+.progress .count {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.progress .total {
+  color: var(--muted);
+}
+
+.status {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+.status.error {
+  color: #b91c1c;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.9rem;
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.1rem 0.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.badge:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.badge.unlocked {
+  filter: none;
+  opacity: 1;
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green) inset;
+}
+
+.flag {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.lock {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stamp {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+}

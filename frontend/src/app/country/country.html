@@ -1,0 +1,88 @@
+<a class="back" routerLink="/">← Retour au passeport</a>
+
+@if (country(); as c) {
+  <header class="country-head">
+    <span class="flag">{{ c.flag }}</span>
+    <div>
+      <h1>{{ c.name }}</h1>
+      <p class="sub">
+        Toi : {{ c.postCount }} souvenir{{ c.postCount > 1 ? 's' : '' }}
+        @if (c.unlocked) { · <span class="unlocked">badge débloqué ✓</span> }
+        @else { · <span class="locked">badge à débloquer 🔒</span> }
+        @if (c.greenCount > 0) {
+          · <span class="green-stat">🌱 {{ c.greenCount }} vert{{ c.greenCount > 1 ? 's' : '' }}</span>
+        }
+      </p>
+    </div>
+  </header>
+}
+
+<section class="composer">
+  <h2>Partager un souvenir</h2>
+
+  <label class="field-label">Comment as-tu voyagé ?</label>
+  <select [(ngModel)]="form.transportMode" name="transportMode">
+    @for (opt of transportOptions; track opt.value) {
+      <option [value]="opt.value">
+        {{ opt.emoji }} {{ opt.label }} {{ opt.green ? '(vert)' : '' }}
+      </option>
+    }
+  </select>
+
+  <input [(ngModel)]="form.title" name="title" placeholder="Titre du souvenir" />
+  <textarea [(ngModel)]="form.content" name="content" rows="3"
+            placeholder="Raconte ton voyage…"></textarea>
+
+  @if (formError()) { <p class="form-error">{{ formError() }}</p> }
+
+  <button (click)="submit()" [disabled]="submitting()">
+    {{ submitting() ? 'Publication…' : 'Publier 🚀' }}
+  </button>
+</section>
+
+@if (loading()) {
+  <p class="status">Chargement du fil…</p>
+} @else if (posts().length === 0) {
+  <p class="status">Aucun souvenir ici pour l'instant. Sois le premier à explorer ce pays !</p>
+} @else {
+  <h2 class="feed-title">Souvenirs de la communauté</h2>
+  <section class="feed">
+    @for (p of posts(); track p.id) {
+      <article class="post">
+        <div class="post-head">
+          <h3>{{ p.title }}</h3>
+          <span class="transport" [class.green]="p.transport.green">
+            {{ p.transport.emoji }} {{ p.transport.label }}
+            @if (p.transport.green) { <span class="green-tag">voyage vert</span> }
+          </span>
+        </div>
+        <p class="body">{{ p.content }}</p>
+        <p class="meta">par <a class="author-link" [routerLink]="['/user', p.author]">{{ p.author }}</a></p>
+
+        <div class="actions">
+          <button class="like-btn" (click)="like(p)">
+            ❤️ {{ p.likeCount }}
+          </button>
+          <span class="comment-count">
+            💬 {{ p.comments.length }} commentaire{{ p.comments.length > 1 ? 's' : '' }}
+          </span>
+        </div>
+
+        @if (p.comments.length > 0) {
+          <ul class="comments">
+            @for (com of p.comments; track com.id) {
+              <li><a class="author-link" [routerLink]="['/user', com.author]">{{ com.author }}</a> {{ com.text }}</li>
+            }
+          </ul>
+        }
+
+        <div class="add-comment">
+          <input [(ngModel)]="commentDrafts[p.id].text" [name]="'ctext' + p.id"
+                 placeholder="Ajoute un commentaire…" class="c-text"
+                 (keyup.enter)="addComment(p)" />
+          <button (click)="addComment(p)">Envoyer</button>
+        </div>
+      </article>
+    }
+  </section>
+}
