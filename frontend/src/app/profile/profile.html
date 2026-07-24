@@ -1,0 +1,45 @@
+<a class="back" routerLink="/">Retour au passeport</a>
+
+@if (loading()) {
+  <p class="status">Chargement du profil...</p>
+} @else if (notFound()) {
+  <p class="status">Ce voyageur est introuvable.</p>
+} @else if (profile(); as p) {
+  <header class="profile-head">
+    <div class="avatar">{{ p.username.charAt(0).toUpperCase() }}</div>
+    <div>
+      <h1>{{ p.username }}</h1>
+      <p class="sub">{{ p.unlockedCount }} / {{ p.totalCountries }} pays explorés</p>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="value">{{ p.postCount }}</span>
+      <span class="label">souvenirs</span>
+    </div>
+    <div class="stat">
+      <span class="value">{{ p.unlockedCount }}</span>
+      <span class="label">pays</span>
+    </div>
+    <div class="stat green">
+      <span class="value">{{ p.greenCount }}</span>
+      <span class="label">voyages verts</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">Ses tampons</h2>
+  @if (unlockedCountries().length === 0) {
+    <p class="status">Aucun pays exploré pour l'instant.</p>
+  } @else {
+    <section class="stamps">
+      @for (c of unlockedCountries(); track c.code) {
+        <a class="stamp-badge" [routerLink]="['/country', c.code]">
+          <span class="flag">{{ c.flag }}</span>
+          <span class="name">{{ c.name }}</span>
+          <span class="count">{{ c.postCount }} souvenir{{ c.postCount > 1 ? 's' : '' }}</span>
+        </a>
+      }
+    </section>
+  }
+}

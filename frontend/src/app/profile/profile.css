@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.back:hover {
+  color: var(--text);
+}
+
+.status {
+  color: var(--muted);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  flex: none;
+}
+.profile-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+.profile-head .sub {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat .value {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.stat.green .value {
+  color: var(--green);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.9rem;
+}
+.stamp-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 1.1rem 0.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--green);
+  background: var(--card);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 0 0 1px var(--green) inset;
+  transition: transform 0.15s ease;
+}
+.stamp-badge:hover {
+  transform: translateY(-3px);
+}
+.stamp-badge .flag {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+.stamp-badge .name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.stamp-badge .count {
+  font-size: 0.75rem;
+  color: var(--green);
+  font-weight: 600;
+}
