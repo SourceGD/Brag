@@ -1,0 +1,32 @@
+<div class="auth-wrap">
+  <div class="card">
+    <h1 class="brand">🌍 Brag</h1>
+    <p class="subtitle">
+      {{ mode() === 'login' ? 'Connecte-toi pour retrouver ton passeport' : 'Crée ton compte et commence ta collection' }}
+    </p>
+
+    <label>Nom d'utilisateur</label>
+    <input [(ngModel)]="username" name="username" placeholder="ex : romain"
+           (keyup.enter)="submit()" autocomplete="username" />
+
+    <label>Mot de passe</label>
+    <input [(ngModel)]="password" name="password" type="password" placeholder="••••••••"
+           (keyup.enter)="submit()" autocomplete="current-password" />
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button class="primary" (click)="submit()" [disabled]="submitting()">
+      @if (submitting()) { Patiente… }
+      @else { {{ mode() === 'login' ? 'Se connecter' : 'S\'inscrire' }} }
+    </button>
+
+    <p class="switch">
+      {{ mode() === 'login' ? 'Pas encore de compte ?' : 'Déjà un compte ?' }}
+      <a (click)="toggleMode()">
+        {{ mode() === 'login' ? 'Inscris-toi' : 'Connecte-toi' }}
+      </a>
+    </p>
+  </div>
+</div>
